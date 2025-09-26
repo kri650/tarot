@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, #0b0613, #1a0d2e);
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.hero {
+  height: 100vh;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #f2d98d;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #f2d98d;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-top: 60px;
+  color: #f8e8d6;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  color: #d2c4ff;
+}
+
+.btn {
+  margin-top: 25px;
+  background: #f2d98d;
+  color: #1a0d2e;
+  font-weight: bold;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  background: #fff4c4;
+}
+
+.tarot-card {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: float 4s ease-in-out infinite;
+}
+
+.tarot-card img {
+  width: 220px;
+  border-radius: 12px;
+  box-shadow: 0 0 40px #f2d98d;
+}
+
+@keyframes float {
+  0% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -20px); }
+  100% { transform: translate(-50%, 0); }
+}
+
+/* Starry BG */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent url('https://i.imgur.com/KGvAnVq.png') repeat top center;
+  z-index: -1;
+  opacity: 0.2;
+  animation: starsMove 100s linear infinite;
+}
+
+@keyframes starsMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 1000px; }
+}

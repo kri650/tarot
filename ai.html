@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔮 Tarot AI Chatbot</title>
+<style>
+  body { background:#1a1a2e; color:#fff; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .chat-container { width:90%; max-width:600px; height:80vh; background:rgba(255,255,255,0.1); border-radius:12px; padding:1rem; display:flex; flex-direction:column; }
+  .messages { flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:10px; }
+  .msg { padding:10px 15px; border-radius:10px; max-width:80%; }
+  .user { align-self:flex-end; background:#7a5cd9; }
+  .bot { align-self:flex-start; background:#333a56; }
+  .input-container { display:flex; margin-top:1rem; }
+  input { flex:1; padding:.8rem; border-radius:6px; border:none; }
+  button { padding:.8rem 1rem; margin-left:.5rem; border:none; border-radius:6px; background:#7a5cd9; color:#fff; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="messages" id="messages"></div>
+  <div class="input-container">
+    <input type="text" id="userInput" placeholder="Ask about your tarot reading...">
+    <button onclick="sendMessage()">Ask Tarot</button>
+  </div>
+</div>
+
+<script>
+const messagesDiv = document.getElementById("messages");
+const API_KEY = "AIzaSyB8VFiw6v8uY6lYRH4QKp1FxC7fxhZqb0E"; // your Gemini key
+
+function addMessage(text, sender) {
+  const div = document.createElement("div");
+  div.className = "msg " + sender;
+  div.innerText = text;
+  messagesDiv.appendChild(div);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById("userInput");
+  const text = input.value.trim();
+  if(!text) return;
+  addMessage(text, "user");
+  input.value = "";
+  
+
+  try {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-goog-api-key": API_KEY
+      },
+      body: JSON.stringify({
+        contents: [
+          { parts: [{ text: `You are a tarot reader. You need to give a tarot reading when user ask for it and be a experienced tarot reader give them personalized reading and answer their question in very interesting way relate it to their future and past. : ${text}` }] }
+        ]
+      })
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if(data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+      addMessage(data.candidates[0].content.parts[0].text, "bot");
+    } else {
+      addMessage("⚠️ AI did not respond. Check key or quota.", "bot");
+    }
+  } catch(err) {
+    console.error(err);
+    addMessage("❌ Error connecting to Gemini API.", "bot");
+  }
+}
+</script>
+
+</body>
+</html>

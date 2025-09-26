@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Tarot Magic Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Moon+Dance&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh;
+    background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+    font-family: 'Cinzel Decorative', serif;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+    padding:20px;
+  }
+
+  /* Sparkles */
+  .sparkle, .card-sparkle {
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    pointer-events:none;
+    animation: sparkle 4s linear infinite;
+  }
+  @keyframes sparkle {
+    0% { transform: translateY(0) scale(1); opacity:0.8; }
+    50% { transform: translateY(-50px) scale(1.5); opacity:1; }
+    100% { transform: translateY(-100px) scale(0.5); opacity:0; }
+  }
+
+  /* Logo */
+  #logo {
+    width:180px;
+    transform:scale(0.5);
+    opacity:0;
+    transition: all 2s ease-in-out;
+    filter: drop-shadow(0 0 20px #fff);
+    z-index:10;
+  }
+  #logo.fly {
+    position:fixed;
+    top:20px;
+    left:20px;
+    width:90px;
+    transform:scale(1);
+    opacity:1;
+    filter: drop-shadow(0 0 10px #dab3ff);
+  }
+
+  /* Content */
+  .content {
+    text-align:center;
+    font-family:'Moon Dance', cursive;
+    opacity:0;
+    transition:opacity 1.5s ease-in-out;
+  }
+  .content.show { opacity:1; }
+
+  button {
+    margin-top:20px;
+    padding:10px 25px;
+    font-size:1.3rem;
+    background: rgba(255,255,255,0.1);
+    border:1px solid #dab3ff;
+    border-radius:12px;
+    color:#fff;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:all 0.3s ease;
+    font-family:'Cinzel Decorative', serif;
+  }
+  button:hover { background: rgba(255,255,255,0.2); transform:scale(1.05); }
+
+  /* Card container */
+  .card-container {
+    perspective:1000px;
+    margin-top:30px;
+    width:200px;
+    height:300px;
+    position:relative;
+  }
+
+  /* Card flip */
+  .card-inner {
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition: transform 1s;
+    cursor:pointer;
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+
+  .card-front, .card-back {
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px;
+    font-size:1rem;
+    text-align:center;
+  }
+
+  .card-front {
+    background: url('tarot-8779046_960_720.jpg') center/cover no-repeat;
+    box-shadow:0 0 15px #dab3ff;
+  }
+
+  .card-back {
+    background: rgba(0,0,0,0.9);
+    transform: rotateY(180deg);
+    border:1px solid #dab3ff;
+    color:#fff;
+    font-family:'Moon Dance', cursive;
+  }
+
+  @media (max-width: 500px) {
+    #logo { width: 120px; }
+    button { font-size:1rem; padding:8px 20px; }
+    .card-container { width:150px; height:225px; }
+    .card-back { font-size:0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<img src="freepik_assistant_1758864597830.png" alt="Magical Logo" id="logo">
+
+<div class="content" id="content">
+  <h1>Your Fairycore Tarot Reading</h1>
+  <button onclick="drawCard()">Draw Your Card</button>
+
+  <div class="card-container" id="cardContainer">
+    <div class="card-inner" id="cardInner">
+      <div class="card-front"></div>
+      <div class="card-back" id="cardBack"></div>
+    </div>
+  </div>
+</div>
+
+<audio id="magicSound" src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" preload="auto"></audio>
+
+<script>
+const logo = document.getElementById('logo');
+const content = document.getElementById('content');
+const cardInner = document.getElementById('cardInner');
+const cardBack = document.getElementById('cardBack');
+const cardContainer = document.getElementById('cardContainer');
+const magicSound = document.getElementById('magicSound');
+
+const cards = [
+  "🌟 The Star — You are guided by hope and dreams.",
+  "🌙 The Moon — Intuition and mystery surround you.",
+  "🧿 The High Priestess — Trust the voice within.",
+  "🌹 The Empress — Beauty and abundance are blooming.",
+  "💀 Death — Let go to transform.",
+  "✨ The Magician — You have all the tools you need.",
+  "🔥 The Tower — A dramatic change is coming.",
+  "👑 The Lovers — A powerful connection is near.",
+  "🕊️ Justice — Balance and truth will prevail."
+];
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    logo.style.opacity = 1;
+    logo.style.transform = "scale(1.5)";
+    logo.style.filter = "drop-shadow(0 0 40px #ffffff)";
+  }, 500);
+
+  setTimeout(() => {
+    for(let i=0;i<30;i++) createSparkle();
+    logo.classList.add('fly');
+  }, 2500);
+
+  setTimeout(() => content.classList.add('show'), 4000);
+});
+
+function createSparkle(){
+  const sparkle = document.createElement('div');
+  sparkle.className='sparkle';
+  sparkle.style.left=Math.random()*window.innerWidth+'px';
+  sparkle.style.top=Math.random()*window.innerHeight+'px';
+  document.body.appendChild(sparkle);
+  setTimeout(()=> sparkle.remove(),4000);
+}
+
+// Floating sparkles around card
+function cardSparkles(){
+  for(let i=0;i<15;i++){
+    const sparkle = document.createElement('div');
+    sparkle.className='card-sparkle';
+    sparkle.style.left = (Math.random()*cardContainer.offsetWidth)+'px';
+    sparkle.style.top = (Math.random()*cardContainer.offsetHeight)+'px';
+    cardContainer.appendChild(sparkle);
+    setTimeout(()=> sparkle.remove(),1000 + Math.random()*1000);
+  }
+}
+
+// Draw card
+function drawCard() {
+  const random = Math.floor(Math.random()*cards.length);
+  cardBack.innerText = cards[random];
+  cardInner.classList.remove('flipped'); // reset
+  magicSound.currentTime = 0;
+  magicSound.play(); // play magical sound
+  cardSparkles(); // sparkle effect
+  setTimeout(()=> cardInner.classList.add('flipped'), 150);
+}
+
+// Optional: click card to flip back manually
+cardInner.addEventListener('click', ()=>{
+  cardInner.classList.toggle('flipped');
+  cardSparkles();
+  magicSound.currentTime = 0;
+  magicSound.play();
+});
+</script>
+</body>
+</html>

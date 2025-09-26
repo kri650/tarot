@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VisionVault</title>
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.41/build/spline-viewer.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #000;
+      --text-color: #fff;
+      --accent: #ff4ecb; /* 🔥 Hot Pink for Dark Mode */
+      --icon-hover: #ff4ecb88;
+    }
+
+    body.light-mode {
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --accent: #0077ff; /* 💙 Royal Blue for Light Mode */
+      --icon-hover: #0077ff55;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-color);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      transition: background 0.5s, color 0.5s;
+    }
+
+    spline-viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .top-icons {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      display: flex;
+      gap: 30px;
+      z-index: 2;
+    }
+
+    .top-icons a {
+      font-size: 1.9rem;
+      color: var(--text-color);
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .top-icons a:hover {
+      transform: scale(1.2);
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--icon-hover);
+    }
+
+    .brand {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      z-index: 2;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text-color);
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px var(--icon-hover);
+    }
+
+    .brand span {
+      color: var(--accent);
+      text-shadow: 0 0 15px var(--accent);
+    }
+
+    .icons {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      gap: 40px;
+    }
+
+    .icons a {
+      color: var(--text-color);
+      font-size: 2.2rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .icons a:hover {
+      transform: scale(1.3);
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--icon-hover);
+    }
+
+    /* ✨ Typing Animation Style */
+    #typed-text {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      text-shadow: 0 0 20px var(--accent);
+      z-index: 2;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌌 3D Background -->
+  <spline-viewer url="https://prod.spline.design/Jtvw9atW51RQU86S/scene.splinecode"></spline-viewer>
+
+  <!-- 💎 Brand Name -->
+  <div class="brand">Vision<span>Vault</span></div>
+
+  <!-- 🧠 Top Right Functional Icons -->
+  <div class="top-icons">
+    <a href="dashboard.html" title="Analytics"><i class="fas fa-chart-line"></i></a>
+    <a href="#magic" title="Magic AI Assistant"><i class="fas fa-hat-wizard"></i></a>
+    <a onclick="toggleTheme()" title="Toggle Dark/Light Mode"><i class="fas fa-gear"></i></a>
+  </div>
+
+  <!-- 🔥 Bottom Center Socials -->
+  <div class="icons">
+    <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="#projects" title="Projects"><i class="fas fa-code"></i></a>
+    <a href="#notes" title="Notes"><i class="fas fa-book"></i></a>
+    <a href="#contact" title="Contact"><i class="fas fa-envelope"></i></a>
+  </div>
+
+  <!-- ✍️ Typing Animation Text -->
+  <h1 id="typed-text"></h1>
+
+  <!-- 🌗 Theme + Typing Animation -->
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("light-mode");
+    }
+
+    const phrases = [
+      "Welcome to VisionVault",
+      "Where Clarity Meets Innovation",
+      "Build. Dream. Dominate.",
+      "Your Digital Playground Awaits"
+    ];
+    let i = 0, j = 0, current = '', isDeleting = false;
+
+    function type() {
+      const el = document.getElementById('typed-text');
+      if (!isDeleting && j <= phrases[i].length) {
+        current = phrases[i].slice(0, j++);
+      } else if (isDeleting && j > 0) {
+        current = phrases[i].slice(0, --j);
+      } else if (!isDeleting && j > phrases[i].length) {
+        isDeleting = true;
+        setTimeout(type, 1000);
+        return;
+      } else if (isDeleting && j === 0) {
+        isDeleting = false;
+        i = (i + 1) % phrases.length;
+      }
+      el.textContent = current;
+      setTimeout(type, isDeleting ? 60 : 100);
+    }
+
+    type();
+  </script>
+</body>
+</html>

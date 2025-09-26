@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gryffindor Tarot - Luxury Readings</title>
+    <!-- Using Inter font for a modern, clean, and professional look across all text -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        /* Custom styles for overall aesthetics */
+        body {
+            font-family: 'Inter', sans-serif; /* Professional sans-serif for body */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            background-color: #c5bdbd; /* Fallback background color for body */
+            color: #E0E0E0; /* Light gray for general text */
+            /* Full-page background image settings */
+            background-image: url('minimalist yellow tarot Reading YouTube Thumbnail.png'); /* Your chosen full-page background image */
+            background-size: cover; /* Cover the entire viewport */
+            background-attachment: fixed; /* Keep image fixed while content scrolls */
+            background-position: center center; /* Center the image */
+            background-repeat: no-repeat; /* Prevent image repetition */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif; /* Consistent modern font for headings */
+            font-weight: 900; /* Extra bold for impact */
+            color: #FFFFFF; /* White for headings */
+        }
+        .section-padding {
+            padding-top: 10rem; /* Generous padding */
+            padding-bottom: 10rem;
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+        }
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.5); /* Semi-transparent track */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A4A4A; /* Dark gray for scrollbar */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6A6A6A;
+        }
+
+        /* Hero Section Specific Styles */
+        .hero-section {
+            display: flex;
+            min-height: 100vh;
+            background-color: rgba(5, 5, 5, 0.7); /* Semi-transparent overlay for hero content */
+            position: relative;
+            overflow: hidden;
+            align-items: center; /* Center content vertically */
+        }
+        .hero-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 8%; /* Match template's spacing */
+            padding-right: 2rem;
+            z-index: 10;
+            text-align: left; /* Align text to left */
+        }
+        .hero-image-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: flex-start; /* Align image to left */
+            align-items: flex-end; /* Align image to bottom */
+            overflow: hidden;
+            height: 100vh; /* Make image area fill viewport height */
+            /* The image itself is now a background for this div */
+            background-image: url('uploaded:Screenshot from 2025-08-05 11-30-30.jpg-bc4c39ce-8163-4573-a807-f9b10ee2318b');
+            background-size: cover;
+            background-position: left center; /* Align image to left */
+            background-repeat: no-repeat;
+            background-blend-mode: overlay; /* Blend with the rgba background-color if any */
+            background-color: rgba(0, 0, 0, 0.2); /* Subtle overlay for the image itself */
+        }
+        .hero-section h1 {
+            font-size: 4.8rem; /* Slightly smaller for better line breaks */
+            line-height: 1.2; /* Adjusted line height for readability */
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em; /* Slightly less tight for balance */
+            font-weight: 900; /* Extra bold for hero heading */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2); /* Subtle glow for depth */
+        }
+        .hero-section p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            max-width: 500px; /* Constrain width for readability */
+        }
+
+        /* Navigation link hover effect */
+        .nav-link:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 2px;
+        }
+
+        /* Button styling */
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: transparent;
+            border: 2px solid #FFFFFF; /* White border */
+            color: #FFFFFF;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #FFFFFF;
+            color: #000000; /* Dark text on white hover */
+        }
+
+        /* Service/Testimonial/Coaching Card styling */
+        .card {
+            background-color: rgba(26, 26, 26, 0.8); /* Semi-transparent dark gray for cards */
+            border-radius: 0.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid rgba(51, 51, 51, 0.8); /* Subtle semi-transparent border */
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Professional shadow */
+        }
+
+        /* Coaching Class specific card styling */
+        .coaching-card {
+            background-color: #1A1A1A;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            border: 1px solid #333333;
+            padding: 0; /* Remove padding from card itself, content inside will have padding */
+            overflow: hidden; /* Ensure image corners are rounded */
+            text-align: left; /* Align content inside card to left */
+        }
+        .coaching-card:hover {
+            transform: translateY(-5px);
+        }
+        .coaching-card img {
+            width: 100%;
+            height: 200px; /* Fixed height for image */
+            object-fit: cover; /* Cover the area */
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+        .coaching-card-content {
+            padding: 1.5rem;
+        }
+        .coaching-card h3 {
+            font-size: 1.5rem; /* Larger title for coaching cards */
+            margin-bottom: 0.75rem;
+            font-weight: 700; /* Bold for coaching card titles */
+        }
+        .coaching-card .read-more-link {
+            display: inline-flex;
+            align-items: center;
+            color: #A0A0A0;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease-in-out;
+            margin-top: 1rem;
+        }
+        .coaching-card .read-more-link:hover {
+            color: #FFFFFF;
+        }
+        .coaching-card .read-more-link svg {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease-in-out;
+        }
+        .coaching-card .read-more-link:hover svg {
+            transform: translateX(5px);
+        }
+
+
+        /* Learn More link style (for services) */
+        .learn-more-link {
+            display: inline-flex;
+            align-items: center;
+            color: #A0A0A0; /* Muted gray for links */
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease-in-out;
+        }
+        .learn-more-link:hover {
+            color: #FFFFFF; /* White on hover */
+        }
+        .learn-more-link svg {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease-in-out;
+        }
+        .learn-more-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: #1A1A1A;
+            margin: auto;
+            padding: 2.5rem;
+            border: 1px solid #333;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 0.5rem;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .modal.show .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none; /* Hidden by default */
+        }
+        .loader.show {
+            display: block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Logo Fade-in Animation */
+        .logo-fade-in {
+            animation: logoFadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes logoFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Booking Form Specific Styles */
+        .booking-form-card {
+            background-color: #0A0A0A; /* Slightly darker background for distinction */
+            border: 1px solid #222222; /* More subtle border */
+            padding: 3rem 4rem; /* More generous padding */
+            border-radius: 0.75rem; /* Slightly more rounded corners */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* More pronounced shadow */
+        }
+        .booking-form-card label {
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: #CCCCCC; /* Slightly lighter label color */
+        }
+        .booking-form-card input,
+        .booking-form-card select,
+        .booking-form-card textarea {
+            background-color: #1F1F1F; /* Darker input background */
+            border: 1px solid #444444; /* Clearer input border */
+            padding: 0.9rem 1.25rem; /* Adjusted padding */
+            font-size: 1rem;
+            color: #E0E0E0;
+            border-radius: 0.375rem; /* Slightly rounded inputs */
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .booking-form-card input:focus,
+        .booking-form-card select:focus,
+        .booking-form-card textarea:focus {
+            outline: none;
+            border-color: #666666; /* Lighter border on focus */
+            box-shadow: 0 0 0 2px rgba(102, 102, 102, 0.3); /* Subtle focus ring */
+        }
+        .booking-form-card .btn-primary {
+            background-color: #FFFFFF; /* White background for button */
+            color: #000000; /* Black text for button */
+            border: none; /* No border for solid button */
+            padding: 1.1rem 3rem; /* Larger button padding */
+            font-size: 1.1rem;
+            font-weight: 700; /* Bolder text */
+            border-radius: 0.375rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Button shadow */
+        }
+        .booking-form-card .btn-primary:hover {
+            background-color: #E0E0E0; /* Slightly darker white on hover */
+            color: #000000;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+
+        @media (max-width: 1024px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center; /* Center content on mobile */
+            }
+            .hero-content-area {
+                padding: 4rem 1.5rem 2rem 1.5rem;
+                text-align: center;
+                order: 2; /* Content below image on mobile */
+            }
+            .hero-image-area {
+                height: 60vh; /* Fixed height for image on mobile */
+                width: 100%;
+                order: 1; /* Image above content on mobile */
+                justify-content: center;
+                align-items: center;
+                background-position: center center; /* Center image on mobile */
+            }
+            .hero-section h1 {
+                font-size: 3.5rem;
+            }
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            .coaching-card img {
+                height: 150px; /* Adjust image height for smaller screens */
+            }
+            .booking-form-card {
+                padding: 2.5rem; /* Adjust padding for mobile */
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-200">
+ 
+    <!-- Tailwind CSS configuration for custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        white: '#FFFFFF',
+                        black: '#000000', /* Pure black */
+                        gray: {
+                            50: '#F9FAFB',
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            400: '#9CA3AF',
+                            500: '#6B7280',
+                            600: '#4B5563',
+                            700: '#374151',
+                            800: '#1F2937',
+                            900: '#111827',
+                            950: '#0F0F0F',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Navigation Bar -->
+    <div class="flex items-center justify-center py-4"></div>
+    <nav class="fixed top-0 left-0 w-full bg-black bg-opacity-90 z-50 py-6 shadow-lg">
+        <div class="container mx-auto px-8 flex justify-between items-center">
+            <a href="#" class="text-white text-3xl font-extrabold tracking-wide uppercase logo-fade-in">Gryffindor</a>
+            
+            <div class="hidden md:flex space-x-12">
+                <a href="#about" class="nav-link text-gray-300 text-lg font-medium transition duration-300 uppercase">About Me</a>
+                <a href="ai.html" class="nav-link text-gray-300 text-lg font-medium transition duration-300 uppercase">AI Chatbot</a>
+                <a href="reading.html" class="nav-link text-gray-300 text-lg font-medium transition duration-300 uppercase">Readings</a>
+                <a href="next.html" class="nav-link text-gray-300 text-lg font-medium transition duration-300 uppercase">Luck Card</a>
+                <a href="#booking" class="nav-link text-gray-300 text-lg font-medium transition duration-300 uppercase">Book Appointment</a>
+            </div>
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-black bg-opacity-95 z-40 flex flex-col items-center justify-center space-y-10 text-4xl">
+            <button id="close-mobile-menu" class="absolute top-8 right-8 text-white focus:outline-none">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <a href="#about" class="text-gray-300 hover:text-white transition duration-300 uppercase" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About Me</a>
+            <a href="#coaching-class" class="text-gray-300 hover:text-white transition duration-300 uppercase" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Coaching Class</a>
+            <a href="reading.html" class="text-gray-300 hover:text-white transition duration-300 uppercase" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Readings</a>
+            <a href="next.html" class="text-gray-300 hover:text-white transition duration-300 uppercase" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Luck Card</a>
+            <a href="#booking" class="text-gray-300 hover:text-white transition duration-300 uppercase" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-image-area">
+            <!-- The image is now a background for this div -->
+        </div>
+        <div class="hero-content-area">
+            <h1>
+                METUS LECTUS URNA<br>
+                URNA ULTRICIES<br>
+                PROIN EGESTAS SIT<br>
+                ULLAMCORPER.
+            </h1>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="bg-black bg-opacity-80 section-padding text-center">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl mb-16 opacity-0 translate-y-10 section-title">About Kritika</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-16">
+                <div class="md:w-1/2 opacity-0 translate-y-10 section-content">
+                    <!-- Placeholder for image if Kritika's pic is not part of the main background -->
+                    <!-- Removed profile image here as per user's request -->
+                </div>
+                <div class="md:w-1/2 text-lg text-gray-300 text-left leading-relaxed opacity-0 translate-y-10 section-content">
+                    <p class="mb-6">
+                        Greetings, seeker of truth. I am Kritika, and for over two decades, I have dedicated my life to the ancient art of Tarot. My journey began under the moonlit sky, guided by intuition and a deep connection to the cosmic energies that weave our destinies.
+                    </p>
+                    <p class="mb-6">
+                        Through the symbolic language of the cards, I offer clarity, guidance, and profound insights into your life's path, relationships, career, and spiritual growth. My readings are a sacred space, filled with empathy, wisdom, and a commitment to empowering you.
+                    </p>
+                    <p>
+                        Let us embark on a transformative journey together, as we unlock the secrets the universe holds just for you.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coaching Class Section -->
+    <section id="coaching-class" class="bg-black bg-opacity-80 section-padding text-center">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl mb-16 opacity-0 translate-y-10 section-title">COACHING CLASS</h2>
+            <h3 class="text-4xl mb-16 opacity-0 translate-y-10 section-title">LEARN TO READ TAROT CARD</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Coaching Card 1 -->
+              <!-- Coaching Card 1 -->
+<div class="coaching-card flex flex-col items-start opacity-0 translate-y-10 section-card">
+    <img src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?auto=compress&cs=tinysrgb&w=800" 
+         alt="Coaching Class Image 1" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+    <div class="coaching-card-content">
+        <h3 class="text-white">VESTIBULUM<br>DIGNISSIM NULLA<br>MAURIS</h3>
+        <a href="#" class="read-more-link flex items-center gap-1">
+            READ MORE
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+        </a>
+    </div>
+</div>
+
+<!-- Coaching Card 2 -->
+<div class="coaching-card flex flex-col items-start opacity-0 translate-y-10 section-card">
+    <img src="https://images.pexels.com/photos/4145191/pexels-photo-4145191.jpeg?auto=compress&cs=tinysrgb&w=800" 
+         alt="Coaching Class Image 2" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+    <div class="coaching-card-content">
+        <h3 class="text-white">ID MATTIS SED CRAS</h3>
+        <a href="#" class="read-more-link flex items-center gap-1">
+            READ MORE
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+        </a>
+    </div>
+</div>
+
+<!-- Coaching Card 3 -->
+<div class="coaching-card flex flex-col items-start opacity-0 translate-y-10 section-card">
+    <img src="https://images.pexels.com/photos/4145192/pexels-photo-4145192.jpeg?auto=compress&cs=tinysrgb&w=800" 
+         alt="Coaching Class Image 3" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+    <div class="coaching-card-content">
+        <h3 class="text-white">NON, VELIT RISUS<br>FEUGIAT BIBENDUM</h3>
+        <a href="#" class="read-more-link flex items-center gap-1">
+            READ MORE
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+        </a>
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services/Readings Section -->
+    <section id="services" class="bg-black bg-opacity-80 section-padding text-center">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl mb-16 opacity-0 translate-y-10 section-title">Our Readings</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Service Block 1 -->
+                <div class="card flex flex-col items-start text-left opacity-0 translate-y-10 section-card">
+                    <h3 class="text-3xl mb-6 uppercase">TAROT</h3>
+                    <p class="text-gray-300 mb-8 flex-grow leading-relaxed">
+                        Pretium fermentum, et netus tellus sed potenti diam sem gravida senectus netus in in habitasse tempor erat.
+                    </p>
+                    <button class="learn-more-link" onclick="showReadingExplanation('Tarot')">
+                        Learn More
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+                <!-- Service Block 2 -->
+                <div class="card flex flex-col items-start text-left opacity-0 translate-y-10 section-card">
+                    <h3 class="text-3xl mb-6 uppercase">CARTOMANCY</h3>
+                    <p class="text-gray-300 mb-8 flex-grow leading-relaxed">
+                        Interdum integer eu arcu ornare aliquam eu enim aliquam dignissim lorem turpis nisi, pharetra auctor sapien.
+                    </p>
+                    <button class="learn-more-link" onclick="showReadingExplanation('Cartomancy')">
+                        Learn More
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+                <!-- Service Block 3 -->
+                <div class="card flex flex-col items-start text-left opacity-0 translate-y-10 section-card">
+                    <h3 class="text-3xl mb-6 uppercase">GEOMANCY</h3>
+                    <p class="text-gray-300 mb-8 flex-grow leading-relaxed">
+                        Amet commodo pulvinar etiam aliquet suspendisse faucibus tortor sit porttitor nunc velit habitant amet pellentesque.
+                    </p>
+                    <button class="learn-more-link" onclick="showReadingExplanation('Geomancy')">
+                        Learn More
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="bg-black bg-opacity-80 section-padding text-center">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-5xl mb-16 opacity-0 translate-y-10 section-title">What Seekers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Testimonial 1 -->
+                <div class="card flex flex-col items-center opacity-0 translate-y-10 section-card">
+                    <p class="italic text-gray-300 mb-6 text-xl leading-relaxed">
+                        "Kritika's reading was truly transformative. Her insights were profound and helped me navigate a difficult period with newfound confidence. Highly recommend!"
+                    </p>
+                    <p class="font-semibold text-white text-2xl">- Sarah L.</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="card flex flex-col items-center opacity-0 translate-y-10 section-card">
+                    <p class="italic text-gray-300 mb-6 text-xl leading-relaxed">
+                        "The clarity I received from my session with Kritika was exactly what I needed. She has a genuine gift and a compassionate approach."
+                    </p>
+                    <p class="font-semibold text-white text-2xl">- David M.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="bg-black bg-opacity-80 section-padding text-center">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-5xl mb-12 opacity-0 translate-y-10 section-title">Book Your Reading</h2>
+            <p class="text-lg text-gray-300 mb-10 opacity-0 translate-y-10 section-content">
+                Ready to uncover your path? Fill out the form below to schedule your personalized Tarot reading.
+            </p>
+            <form class="booking-form-card text-left opacity-0 translate-y-10 section-content">
+                <div class="mb-8">
+                    <label for="name" class="block text-white text-lg font-medium mb-3">Name</label>
+                    <input type="text" id="name" name="name" class="shadow appearance-none rounded w-full leading-tight focus:outline-none focus:shadow-outline" placeholder="Your Name">
+                </div>
+                <div class="mb-8">
+                    <label for="email" class="block text-white text-lg font-medium mb-3">Email</label>
+                    <input type="email" id="email" name="email" class="shadow appearance-none rounded w-full leading-tight focus:outline-none focus:shadow-outline" placeholder="your@email.com">
+                </div>
+                <div class="mb-8">
+                    <label for="readingType" class="block text-white text-lg font-medium mb-3">Desired Reading Type</label>
+                    <select id="readingType" name="readingType" class="shadow appearance-none rounded w-full leading-tight focus:outline-none focus:shadow-outline">
+                        <option value="">Select a Reading</option>
+                        <option value="destiny">Destiny Path Reading</option>
+                        <option value="love">Love & Relationship Insight</option>
+                        <option value="spiritual">Spiritual Growth & Clarity</option>
+                        <option value="custom">Custom Inquiry</option>
+                    </select>
+                </div>
+                <div class="mb-8">
+                    <label for="message" class="block text-white text-lg font-medium mb-3">Your Message (Optional)</label>
+                    <textarea id="message" name="message" rows="6" class="shadow appearance-none rounded w-full leading-tight focus:outline-none focus:shadow-outline" placeholder="Any specific questions or details?"></textarea>
+                </div>
+                <div class="flex items-center justify-center">
+                    <button type="submit" class="btn-primary">
+                        Submit Booking Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-90 text-gray-400 py-10 text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 Gryffindor Tarot. All rights reserved.</p>
+            <p class="mt-3">Crafted with modern clarity.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Reading Explanations -->
+    <div id="explanationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" class="text-3xl font-bold text-white mb-6 uppercase"></h3>
+            <div id="modalLoader" class="loader"></div>
+            <p id="modalText" class="text-gray-300 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- GSAP Scroll Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initScrollAnimations() {
+            // Animate section titles
+            gsap.utils.toArray(".section-title").forEach(title => {
+                gsap.fromTo(title,
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: title,
+                            start: "top 80%", // When top of title hits 80% of viewport
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+
+            // Animate section content (about text, image, form)
+            gsap.utils.toArray(".section-content").forEach(content => {
+                gsap.fromTo(content,
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: content,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+
+            // Animate service/testimonial cards
+            gsap.utils.toArray(".section-card").forEach((card, i) => {
+                gsap.fromTo(card,
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power2.out",
+                        delay: i * 0.1, // Stagger effect
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+        }
+
+        // --- Gemini API Integration ---
+
+        // Exponential backoff retry logic
+        async function fetchWithExponentialBackoff(url, options, retries = 3, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                if (retries > 0) {
+                    await new Promise(res => setTimeout(res, delay));
+                    return fetchWithExponentialBackoff(url, options, retries - 1, delay * 2);
+                } else {
+                    console.error("API call failed after multiple retries:", error);
+                    throw error;
+                }
+            }
+        }
+
+        // Function to show reading explanation in a modal
+        async function showReadingExplanation(readingType) {
+            const modal = document.getElementById('explanationModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalText = document.getElementById('modalText');
+            const modalLoader = document.getElementById('modalLoader');
+
+            modalTitle.textContent = readingType.toUpperCase();
+            modalText.textContent = ''; // Clear previous text
+            modalLoader.classList.add('show'); // Show loader
+            modal.classList.add('show'); // Show modal
+
+            try {
+                const prompt = `Provide a detailed, formal, and professional explanation of ${readingType} in the context of a luxury tarot reading service. Include its history, what it entails for the client, and its benefits. Avoid emojis. Keep it around 150-200 words.`;
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+
+                const payload = { contents: chatHistory };
+                const apiKey = ""; // Canvas will provide this in runtime
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const result = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    modalText.textContent = text;
+                } else {
+                    modalText.textContent = "Failed to retrieve explanation. Please try again.";
+                    console.error("Unexpected API response structure:", result);
+                }
+            } catch (error) {
+                modalText.textContent = "Error fetching explanation. Please check your connection.";
+                console.error("Error during API call for reading explanation:", error);
+            } finally {
+                modalLoader.classList.remove('show'); // Hide loader
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('explanationModal').classList.remove('show');
+        }
+
+        // Initialize all scripts on window load
+        window.onload = function() {
+            initScrollAnimations();
+            // Attach event listener to the featured insight button (now for Coaching Class)
+            document.getElementById('getFeaturedInsightBtn').addEventListener('click', getFeaturedInsight);
+        };
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - document.querySelector('nav').offsetHeight, // Adjust for fixed nav height
+                        behavior: 'smooth'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+    </script>
+</body>
+</html>

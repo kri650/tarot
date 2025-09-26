@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Particle Field</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles to ensure the canvas takes up the full screen */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevents scrollbars */
+            background-color: #0a0a0a; /* A very dark gray for the background */
+            color: #fff;
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .content-overlay {
+            position: relative;
+            z-index: 2; /* Ensure content is on top of the canvas */
+            pointer-events: none; /* Allow mouse events to pass through to the canvas */
+        }
+    </style>
+</head>
+<body>Founder's Office Intern,
+Internship Duration: 2 months,
+Internship Stipend: ₹25,000/month (performance based),
+Post-Internship: Full-time conversion based on performance,
+Expected CTC after conversion: ₹5–6 LPA (approx., perform
+
+    <!-- Container for the 3D animation canvas -->
+    <div id="bg-canvas"></div>
+    
+    <!-- Centered Content Overlay -->
+    <div class="content-overlay absolute inset-0 flex flex-col items-center justify-center text-center">
+        <h1 class="text-6xl md:text-8xl font-bold text-white" style="text-shadow: 0 0 20px rgba(79, 70, 229, 0.7);">
+            AURA
+        </h1>
+        <p class="text-lg md:text-xl text-gray-300 mt-4" style="text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);">
+            A Visual Experience
+        </p>
+    </div>
+
+
+    <!-- Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // --- Scene Setup ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('bg-canvas').appendChild(renderer.domElement);
+
+        camera.position.z = 250;
+
+        // --- Particle System ---
+        const particleCount = 5000;
+        const positions = new Float32Array(particleCount * 3);
+        
+        // Create particles in a spherical distribution
+        for (let i = 0; i < particleCount; i++) {
+            const i3 = i * 3;
+            // Using a mathematical formula to create a sphere shape
+            const phi = Math.acos(-1 + (2 * i) / particleCount);
+            const theta = Math.sqrt(particleCount * Math.PI) * phi;
+
+            positions[i3] = 200 * Math.cos(theta) * Math.sin(phi);
+            positions[i3 + 1] = 200 * Math.sin(theta) * Math.sin(phi);
+            positions[i3 + 2] = 200 * Math.cos(phi);
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        // Material for the particles
+        const material = new THREE.PointsMaterial({
+            color: 0x4f46e5, // An indigo color
+            size: 1.5,
+            blending: THREE.AdditiveBlending, // Makes particles glow when they overlap
+            transparent: true,
+            opacity: 0.8,
+            sizeAttenuation: true, // Particles get smaller as they are farther away
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        // --- Mouse Interaction ---
+        const mouse = new THREE.Vector2();
+        // We add the event listener to the window, not the canvas, to capture movement anywhere.
+        window.addEventListener('mousemove', (event) => {
+            // Normalize mouse coordinates (-1 to +1)
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // --- Animation Loop ---
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            // Animate particles
+            // The entire particle system rotates slowly
+            particles.rotation.y = elapsedTime * 0.05;
+            particles.rotation.x = elapsedTime * 0.05;
+            
+            // The camera moves based on the mouse position, creating a parallax effect
+            // The multiplication factor (e.g., 20) controls the sensitivity of the parallax effect
+            camera.position.x += (mouse.x * 20 - camera.position.x) * 0.02;
+            camera.position.y += (mouse.y * 20 - camera.position.y) * 0.02;
+            camera.lookAt(scene.position);
+
+
+            renderer.render(scene, camera);
+        }
+
+        // --- Handle Window Resizing ---
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        window.addEventListener('resize', onWindowResize, false);
+
+        // Start the animation
+        animate();
+    </script>
+
+</body>
+</html>

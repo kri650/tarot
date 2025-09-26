@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarot Access Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <img src="https://images.pexels.com/photos/6944686/pexels-photo-6944686.jpeg" alt="Tarot Access" />
+      <div class="text-overlay">
+        <h1>Tarot Magic Box</h1>
+        <p>Unlock your destiny. Begin your magical journey with us.</p>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('signin')">Sign In</button>
+        <button class="tab" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" class="form active-form">
+        <h2>Welcome Back</h2>
+        <input type="email" placeholder="Email address" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="action-btn">Sign In</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" class="form">
+        <h2>Create Your Account</h2>
+        <input type="text" placeholder="Full name" required />
+        <input type="email" placeholder="Email address" required />
+        <input type="password" placeholder="Create password" required />
+        <button type="submit" class="action-btn">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
